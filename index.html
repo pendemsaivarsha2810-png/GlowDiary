@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glow Diary | Your Personal Skincare Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="hero" id="top">
+      <nav class="nav-bar">
+        <a href="#top" class="brand">Glow Diary</a>
+        <div class="nav-links">
+          <a href="#profileCard">Profile</a>
+          <a href="#resultsPanel">Analysis</a>
+          <a href="#plannerPanel">Planner</a>
+        </div>
+      </nav>
+
+      <div class="floating-icon icon-one">🧴</div>
+      <div class="floating-icon icon-two">💄</div>
+      <div class="floating-icon icon-three">🫧</div>
+      <div class="floating-icon icon-four">🌿</div>
+
+      <section class="hero-content fade-in">
+        <div class="hero-copy">
+          <p class="eyebrow">Premium skincare intelligence</p>
+          <h1>🌸 Glow Diary 🌸</h1>
+          <p class="tagline">Your Personal Skincare Companion</p>
+          <p class="hero-description">A polished skincare assistant that studies your profile, quiz answers, routine needs, budget, and concern to create a complete glow plan.</p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#profileCard">Start Analysis</a>
+            <a class="secondary-link" href="#resultsPanel">View Dashboard</a>
+          </div>
+          <div class="fact-card" aria-live="polite">
+            <span>Today&apos;s glow fact</span>
+            <strong id="skinFact">Loading skincare fact...</strong>
+          </div>
+        </div>
+
+        <div class="vanity-scene" aria-label="Skincare display">
+          <div class="mirror">
+            <span class="sparkle sparkle-one">✦</span>
+            <span class="sparkle sparkle-two">✧</span>
+            <span class="sparkle sparkle-three">✦</span>
+          </div>
+          <div class="shelf">
+            <div class="product-bottle bottle-tall"><span>SPF</span></div>
+            <div class="product-bottle jar"><span>Gel</span></div>
+            <div class="product-bottle dropper"><span>Vit C</span></div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main class="workspace">
+      <section class="left-column">
+        <article class="glass-card panel-card fade-in" id="profileCard">
+          <div class="section-heading">
+            <span class="section-icon">👤</span>
+            <div>
+              <p class="eyebrow">Step 1</p>
+              <h2>User Profile</h2>
+            </div>
+          </div>
+
+          <form id="profileForm" novalidate>
+            <div class="field-group">
+              <label for="userName">Name</label>
+              <input type="text" id="userName" placeholder="Enter your name">
+              <small class="error" id="nameError"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="age">Age</label>
+              <input type="number" id="age" min="10" max="80" placeholder="Enter your age">
+              <small class="error" id="ageError"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="skinType">Skin Type</label>
+              <select id="skinType">
+                <option value="">Choose skin type</option>
+                <option value="Oily">Oily</option>
+                <option value="Dry">Dry</option>
+                <option value="Combination">Combination</option>
+                <option value="Sensitive">Sensitive</option>
+              </select>
+              <small class="error" id="skinTypeError"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="concern">Main Concern</label>
+              <select id="concern">
+                <option value="">Choose concern</option>
+                <option value="Acne">Acne</option>
+                <option value="Pigmentation">Pigmentation</option>
+                <option value="Anti-Aging">Anti-Aging</option>
+                <option value="None">None</option>
+              </select>
+              <small class="error" id="concernError"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="budget">Budget</label>
+              <select id="budget">
+                <option value="">Choose budget</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+              </select>
+              <small class="error" id="budgetError"></small>
+            </div>
+          </form>
+        </article>
+
+        <article class="glass-card panel-card fade-in" id="quizCard">
+          <div class="section-heading">
+            <span class="section-icon">🪞</span>
+            <div>
+              <p class="eyebrow">Step 2</p>
+              <h2>Skin Type Quiz</h2>
+            </div>
+          </div>
+
+          <div class="quiz-list" id="quizList">
+            <div class="quiz-question" data-question="oily">
+              <p>Does your face become oily after a few hours?</p>
+              <div class="choice-row">
+                <label><input type="radio" name="q1" value="yes"> Yes</label>
+                <label><input type="radio" name="q1" value="sometimes"> Sometimes</label>
+                <label><input type="radio" name="q1" value="no"> No</label>
+              </div>
+            </div>
+            <div class="quiz-question" data-question="dry">
+              <p>Does your skin feel tight after washing?</p>
+              <div class="choice-row">
+                <label><input type="radio" name="q2" value="yes"> Yes</label>
+                <label><input type="radio" name="q2" value="sometimes"> Sometimes</label>
+                <label><input type="radio" name="q2" value="no"> No</label>
+              </div>
+            </div>
+            <div class="quiz-question" data-question="sensitive">
+              <p>Is your skin easily irritated?</p>
+              <div class="choice-row">
+                <label><input type="radio" name="q3" value="yes"> Yes</label>
+                <label><input type="radio" name="q3" value="sometimes"> Sometimes</label>
+                <label><input type="radio" name="q3" value="no"> No</label>
+              </div>
+            </div>
+            <div class="quiz-question" data-question="dry">
+              <p>Do you experience dry patches?</p>
+              <div class="choice-row">
+                <label><input type="radio" name="q4" value="yes"> Yes</label>
+                <label><input type="radio" name="q4" value="sometimes"> Sometimes</label>
+                <label><input type="radio" name="q4" value="no"> No</label>
+              </div>
+            </div>
+            <div class="quiz-question" data-question="combination">
+              <p>Are some areas oily while others stay dry?</p>
+              <div class="choice-row">
+                <label><input type="radio" name="q5" value="yes"> Yes</label>
+                <label><input type="radio" name="q5" value="sometimes"> Sometimes</label>
+                <label><input type="radio" name="q5" value="no"> No</label>
+              </div>
+            </div>
+          </div>
+
+          <small class="error" id="quizError"></small>
+          <div class="quiz-result" id="quizResult">Estimated Skin Type: Not calculated yet</div>
+          <div class="button-row">
+            <button class="btn btn-soft" id="quizBtn" type="button">Calculate Quiz</button>
+            <button class="btn btn-outline" id="acceptTypeBtn" type="button">Accept Estimated Type</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="right-column">
+        <article class="glass-card results-card fade-in" id="resultsPanel">
+          <div class="section-heading">
+            <span class="section-icon">✨</span>
+            <div>
+              <p class="eyebrow">Personalized dashboard</p>
+              <h2>Glow Analysis</h2>
+            </div>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">🧴</div>
+            <h3>Your routine will appear here</h3>
+            <p>Complete the profile and quiz, then generate your personalized skincare report.</p>
+          </div>
+
+          <div class="results-content hidden" id="resultsContent">
+            <div class="analysis-banner">
+              <div>
+                <p class="eyebrow">Estimated skin type</p>
+                <h3 id="analysisTitle">Balanced Glow Plan</h3>
+                <p id="analysisText"></p>
+              </div>
+              <div class="score-dial">
+                <span id="scoreNumber">0</span>
+                <small>/100</small>
+              </div>
+            </div>
+
+            <div class="score-area">
+              <div class="score-label">
+                <strong id="scoreStatus">Status</strong>
+                <span id="scoreSuggestion">Suggestions appear here.</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+
+            <div class="routine-grid">
+              <div>
+                <h3 class="mini-heading">Morning Routine</h3>
+                <div class="routine-list" id="morningRoutine"></div>
+              </div>
+              <div>
+                <h3 class="mini-heading">Night Routine</h3>
+                <div class="routine-list" id="nightRoutine"></div>
+              </div>
+            </div>
+
+            <div class="age-box">
+              <h3>Age-Based Recommendation</h3>
+              <p id="ageRecommendation"></p>
+            </div>
+
+            <h3 class="mini-heading">Product Gallery</h3>
+            <div class="product-grid" id="productGallery"></div>
+
+            <div class="tips-grid">
+              <div class="tip-card do-card">
+                <h3>Do&apos;s</h3>
+                <ul id="dosList"></ul>
+              </div>
+              <div class="tip-card dont-card">
+                <h3>Don&apos;ts</h3>
+                <ul id="dontsList"></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-card panel-card fade-in" id="plannerPanel">
+          <div class="section-heading">
+            <span class="section-icon">📅</span>
+            <div>
+              <p class="eyebrow">Weekly care map</p>
+              <h2>Skincare Planner</h2>
+            </div>
+          </div>
+          <div class="planner-grid" id="plannerGrid"></div>
+        </article>
+
+        <div class="action-dock">
+          <button class="btn btn-primary" id="generateBtn" type="button">Generate Recommendations</button>
+          <button class="btn btn-soft" id="downloadBtn" type="button" disabled>Download Report</button>
+          <button class="btn btn-outline" id="resetBtn" type="button">Reset</button>
+          <button class="btn btn-danger" id="exitBtn" type="button">Exit</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="exit-screen hidden" id="exitScreen">
+    <div class="glass-card exit-card">
+      <h2>Glow Diary Closed</h2>
+      <p>Your skincare companion is hidden. Refresh the page to open it again.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
